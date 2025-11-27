@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dirección de Unidades Especiales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores */
+        :root {
+            --primary: #000000;
+            --secondary: #1a1a1a;
+            --accent: #8b0000;
+            --accent-light: #b22222;
+            --text: #e0e0e0;
+            --text-light: #a0a0a0;
+            --card-bg: #121212;
+            --border: #333333;
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        /* Barra de información superior */
+        .info-bar {
+            background-color: var(--secondary);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .info-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        
+        .info-item i {
+            color: var(--accent);
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .info-item span {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+        }
+        
+        /* Encabezado con efecto parallax */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://www.eltributuc.com.ar/wp-content/uploads/2024/11/jaldo-7-de-abril.jpg') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            z-index: 2;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        header h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-light);
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+        
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 45px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            top: 0;
+            padding: 10px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: white;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Noticias con efecto hover 3D */
+        #noticias {
+            background-color: var(--secondary);
+        }
+        
+        .noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .noticia {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .noticia:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .noticia-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .noticia:hover .noticia-img {
+            transform: scale(1.05);
+        }
+        
+        .noticia-contenido {
+            padding: 25px;
+        }
+        
+        .noticia h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .noticia p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .noticia-fecha {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        /* Reconocimientos con flip cards */
+        #reconocimientos {
+            background-color: var(--primary);
+        }
+        
+        .reconocimientos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .flip-card {
+            background-color: transparent;
+            height: 300px;
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flip-card-front {
+            background-color: var(--card-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+        
+        .flip-card-front i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .flip-card-back {
+            background-color: var(--secondary);
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+        
+        .flip-card-back h3 {
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .flip-card-back p {
+            color: var(--text-light);
+        }
+        
+        /* Estructura con animaciones */
+        #estructura {
+            background-color: var(--secondary);
+        }
+        
+        .estructura-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 30px;
+        }
+        
+        .unidad {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .unidad::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            transition: left 0.4s ease;
+        }
+        
+        .unidad:hover::before {
+            left: 0;
+        }
+        
+        .unidad:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .unidad i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .unidad h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .unidad p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        /* Contador de estadísticas */
+        #estadisticas {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1584119164243-483f1af10ce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .estadisticas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .estadistica {
+            padding: 30px;
+        }
+        
+        .contador {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .estadistica p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Galería */
+        #galeria {
+            background-color: var(--primary);
+        }
+        
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .galeria-item {
+            height: 200px;
+            overflow: hidden;
+            border-radius: 5px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .galeria-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+        
+        .galeria-overlay i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        /* Modal para galería */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent);
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: var(--secondary);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: var(--text-light);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            header h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .mobile-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--secondary);
+                z-index: 1500;
+                transition: right 0.4s ease;
+                padding: 80px 30px 30px;
+            }
+            
+            .mobile-nav.active {
+                right: 0;
+            }
+            
+            .mobile-nav-links {
+                list-style: none;
+            }
+            
+            .mobile-nav-links li {
+                margin-bottom: 20px;
+            }
+            
+            .mobile-nav-links a {
+                color: var(--text);
+                text-decoration: none;
+                font-size: 1.2rem;
+                display: block;
+                padding: 10px 0;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            .close-mobile-menu {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                font-size: 1.5rem;
+                color: var(--text);
+                cursor: pointer;
+            }
+            
+            .info-content {
+                justify-content: center;
+            }
+            
+            .info-item {
+                margin: 5px 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .info-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .info-item {
+                margin: 8px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de información superior -->
+    <div class="info-bar">
+        <div class="container info-content">
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Chile 1801, San Miguel de Tucumán</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <span>(123) 456-7890</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <span>contacto@unidadesespeciales.gov</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo">Unidades Especiales</div>
+            <ul class="nav-links">
+                <li><a href="#noticias">Noticias</a></li>
+                <li><a href="#reconocimientos">Reconocimientos</a></li>
+                <li><a href="#estructura">Estructura</a></li>
+                <li><a href="#estadisticas">Estadísticas</a></li>
+                <li><a href="#galeria">Galería</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <div class="close-mobile-menu">
+            <i class="fas fa-times"></i>
+        </div>
+    
+    </div>
+    
+    <!-- Encabezado -->
+    <header>
+        <div class="header-content">
+            <h1>Dirección de Unidades Especiales</h1>
+            <p>Comprometidos con la seguridad ciudadana mediante operativos estratégicos, personal altamente capacitado y tecnología de vanguardia.</p>
+            <a href="#noticias" class="btn">Ver Operativos</a>
+        </div>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+    
+    <!-- Sección de Noticias -->
+    <section id="noticias">
+        <div class="container">
+            <h2>Últimas Noticias</h2>
+            <div class="noticias-grid">
+                <div class="noticia fade-in">
+                    <img src="/assets/operativo (1).jpeg" alt="Operativo Antidrogas" class="noticia-img">
+                    <div class="noticia-contenido">
+                        <h3>Operativo Antidrogas en Zona Fronteriza</h3>
+                        <p>Nuestras unidades especiales llevaron a cabo un exitoso operativo que resultó en la incautación de 500 kg de sustancias ilícitas y la captura de 8 sospechosos.</p>
+                        <p class="noticia-fecha">Publicado: 15 de Octubre, 2023</p>
+                    </div>
+                </div>
+                
+                <div class="noticia fade-in">
+                    <img src="/assets/operativo (2).jpeg" alt="Rescate en Montaña" class="noticia-img">
+                    <div class="noticia-contenido">
+                        <h3>Rescate Exitoso en Zona Montañosa</h3>
+                        <p>El equipo de rescate de alta montaña logró localizar y evacuar a 3 excursionistas desaparecidos durante 48 horas en condiciones climáticas adversas.</p>
+                        <p class="noticia-fecha">Publicado: 10 de Octubre, 2023</p>
+                    </div>
+                </div>
+                
+                <div class="noticia fade-in">
+                    <img src="/assets/operativo (3).jpeg" alt="Control Urbano" class="noticia-img">
+                    <div class="noticia-contenido">
+                        <h3>Operativo de Control en Zona Urbana</h3>
+                        <p>La Dirección de Operaciones Motorizadas realizó un despliegue táctico en sectores de alta criminalidad, resultando en la reducción significativa de incidentes.</p>
+                        <p class="noticia-fecha">Publicado: 5 de Octubre, 2023</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Reconocimientos -->
+    <section id="reconocimientos">
+        <div class="container">
+            <h2>Personal Capacitado</h2>
+            <div class="reconocimientos-grid">
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Curso de Tácticas Especiales</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Curso de Tácticas Especiales</h3>
+                            <p>45 oficiales recibieron su certificación tras completar el riguroso programa de formación táctica de 12 semanas.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-dog"></i>
+                            <h3>Programa de Adiestramiento Canino</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Programa de Adiestramiento Canino</h3>
+                            <p>15 binomios caninos (guía-perro) completaron con éxito el programa de especialización en detección y rastreo.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-motorcycle"></i>
+                            <h3>Especialización en Operaciones Motorizadas</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Especialización en Operaciones Motorizadas</h3>
+                            <p>30 operativos de la DOM recibieron reconocimiento por su excelencia en el manejo táctico de vehículos especializados.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Capacitación en Vigilancia Fronteriza</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Capacitación en Vigilancia Fronteriza</h3>
+                            <p>60 agentes fronterizos completaron el programa de profesionalización en control y vigilancia de puestos fronterizos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Estructura -->
+    <section id="estructura">
+        <div class="container">
+            <h2>Nuestra Estructura</h2>
+            <div class="estructura-grid">
+                <div class="unidad fade-in">
+                    <i class="fas fa-user-secret"></i>
+                    <h3>Dirección Fuerzas Especiales</h3>
+                    <p>Unidad de élite especializada en operaciones de alto riesgo, rescate de rehenes y situaciones de crisis.</p>
+                </div>
+                
+                <div class="unidad fade-in">
+                    <i class="fas fa-motorcycle"></i>
+                    <h3>Dirección de Operaciones Motorizadas (DOM)</h3>
+                    <p>Unidad táctica móvil para respuesta rápida, patrullaje estratégico y control de multitudes.</p>
+                </div>
+                
+                <div class="unidad fade-in">
+                    <i class="fas fa-horse"></i>
+                    <h3>Caballería y Canes</h3>
+                    <p>División especializada en operaciones con unidades caninas y de caballería para búsqueda, rastreo y control.</p>
+                </div>
+                
+                <div class="unidad fade-in">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Dirección de Puestos Fronterizos</h3>
+                    <p>Encargada de la vigilancia, control y seguridad en los puntos de acceso fronterizo del territorio nacional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Estadísticas -->
+    <section id="estadisticas">
+        <div class="container">
+            <h2>Nuestros Logros</h2>
+            <div class="estadisticas-grid">
+                <div class="estadistica fade-in">
+                    <div class="contador" data-target="560">560</div>
+                    <p>Operativos Realizados</p>
+                </div>
+                
+                <div class="estadistica fade-in">
+                    <div class="contador" data-target="1500">1850</div>
+                    <p>Personal Capacitado</p>
+                </div>
+                
+                <div class="estadistica fade-in">
+                    <div class="contador" data-target="100">100</div>
+                    <p>% de Efectividad</p>
+                </div>
+                
+                <div class="estadistica fade-in">
+                    <div class="contador" data-target="97">97</div>
+                    <p>Premios y Reconocimientos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Galería -->
+    <section id="galeria">
+        <div class="container">
+            <h2>Galería de profesionalización de Nuestro Personal</h2>
+            <div class="galeria-grid">
+                <div class="galeria-item fade-in">
+                    <img src="/assets/cursos (1).jpg" alt="Operativo 1">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="galeria-item fade-in">
+                    <img src="/assets/cursos (1).WEBP" alt="Operativo 2">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="galeria-item fade-in">
+                    <img src="/assets/cursos (2).JPG" alt="Operativo 3">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="galeria-item fade-in">
+                    <img src="/assets/cursos (3).JPG" alt="Operativo 4">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="galeria-item fade-in">
+                    <img src="/assets/cursos (4).JPG" alt="Operativo 5">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="galeria-item fade-in">
+                    <img src="/assets/ocursos (1).jpeg" alt="Operativo 6">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                  <div class="galeria-item fade-in">
+                    <img src="/assets/ocursos (2).jpeg" alt="Operativo 6">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                  <div class="galeria-item fade-in">
+                    <img src="/assets/ocursos (3).jpeg" alt="Operativo 6">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal para galería -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+    
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dirección de Unidades Especiales</h3>
+                    <p>Comprometidos con la seguridad y protección ciudadana mediante operativos estratégicos y personal altamente capacitado.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#noticias">Últimas Noticias</a>
+                    <a href="#reconocimientos">Reconocimientos</a>
+                    <a href="#estructura">Nuestra Estructura</a>
+                    <a href="#galeria">Galería</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Principal #123, Ciudad</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@unidadesespeciales.gov</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Dirección de Unidades Especiales. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navegación fija al hacer scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Menú móvil
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileNav = document.querySelector('.mobile-nav');
+        const closeMobileMenu = document.querySelector('.close-mobile-menu');
+        
+        mobileMenu.addEventListener('click', function() {
+            mobileNav.classList.add('active');
+        });
+        
+        closeMobileMenu.addEventListener('click', function() {
+            mobileNav.classList.remove('active');
+        });
+        
+        // Animación de elementos al hacer scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                appearOnScroll.unobserve(entry.target);
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+        
+        // Contadores animados
+        const counters = document.querySelectorAll('.contador');
+        const speed = 200;
+        
+        const startCounters = new IntersectionObserver(function(entries, startCounters) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    const count = +entry.target.innerText;
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        entry.target.innerText = Math.ceil(count + increment);
+                        setTimeout(() => {
+                            startCounters.observe(entry.target);
+                        }, 1);
+                    } else {
+                        entry.target.innerText = target;
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(counter => {
+            startCounters.observe(counter);
+        });
+        
+        // Galería modal
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const galleryItems = document.querySelectorAll('.galeria-item');
+        const closeModal = document.querySelector('.close-modal');
+        
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                modalImg.src = this.querySelector('img').src;
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Cerrar menú móvil si está abierto
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
